@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="OzonWarehouse/OzonWarehouse.csproj" />
+  <Project Path="OzonWarehouse.Tests/OzonWarehouse.Tests.csproj" />
+</Solution>

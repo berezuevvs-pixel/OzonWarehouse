@@ -1,0 +1,37 @@
+<UserControl x:Class="OzonWarehouse.Views.WarehouseView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <DockPanel Margin="24">
+    <TextBlock DockPanel.Dock="Top" Text="Склады" FontSize="22" FontWeight="Bold" Margin="0,0,0,16"/>
+    <Grid>
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*"/><ColumnDefinition Width="16"/><ColumnDefinition Width="300"/>
+      </Grid.ColumnDefinitions>
+      <DataGrid ItemsSource="{Binding Warehouses}" SelectedItem="{Binding SelectedWarehouse}"
+                AutoGenerateColumns="False" IsReadOnly="True" HeadersVisibility="Column"
+                AlternatingRowBackground="#F0F4FF">
+        <DataGrid.Columns>
+          <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
+          <DataGridTextColumn Header="Название" Binding="{Binding Name}" Width="*"/>
+          <DataGridTextColumn Header="Адрес" Binding="{Binding Address}" Width="180"/>
+          <DataGridTextColumn Header="Город" Binding="{Binding City}" Width="120"/>
+          <DataGridCheckBoxColumn Header="Активен" Binding="{Binding IsActive}" Width="80"/>
+        </DataGrid.Columns>
+      </DataGrid>
+      <Border Grid.Column="2" Background="#EEF3FF" Padding="16" CornerRadius="8" VerticalAlignment="Top">
+        <StackPanel>
+          <TextBlock Text="Карточка склада" FontWeight="Bold" Margin="0,0,0,12"/>
+          <TextBlock Text="Название"/><TextBox Text="{Binding FormName}" Margin="0,4,0,8"/>
+          <TextBlock Text="Адрес"/><TextBox Text="{Binding FormAddress}" Margin="0,4,0,8"/>
+          <TextBlock Text="Город"/><TextBox Text="{Binding FormCity}" Margin="0,4,0,8"/>
+          <CheckBox Content="Активен" IsChecked="{Binding FormIsActive}" Margin="0,0,0,12"/>
+          <Button Content="Новый" Command="{Binding NewCommand}" Padding="10,6" Margin="0,0,0,6" Cursor="Hand"/>
+          <Button Content="Сохранить" Command="{Binding SaveCommand}" Padding="10,6" Margin="0,0,0,6"
+                  Background="#005BFF" Foreground="White" BorderThickness="0" Cursor="Hand"/>
+          <Button Content="Удалить" Command="{Binding DeleteCommand}" Padding="10,6" Cursor="Hand"/>
+          <TextBlock Text="{Binding StatusMessage}" Margin="0,12,0,0" Foreground="#005BFF" FontWeight="SemiBold" TextWrapping="Wrap"/>
+        </StackPanel>
+      </Border>
+    </Grid>
+  </DockPanel>
+</UserControl>

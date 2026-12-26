@@ -1,0 +1,31 @@
+<UserControl x:Class="OzonWarehouse.Views.ReportView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <DockPanel Margin="24">
+    <StackPanel DockPanel.Dock="Top">
+      <TextBlock Text="Отчёт по остаткам на складе" FontSize="22" FontWeight="Bold" Margin="0,0,0,16"/>
+      <TextBlock Text="Выберите склад"/>
+      <ComboBox ItemsSource="{Binding Warehouses}" SelectedItem="{Binding SelectedWarehouse}"
+                DisplayMemberPath="DisplayName" MaxWidth="420" HorizontalAlignment="Left" Margin="0,4,0,8"/>
+      <Button Content="Построить отчёт" Command="{Binding BuildReportCommand}" Padding="12,8"
+              HorizontalAlignment="Left" Margin="0,0,0,16" Background="#005BFF" Foreground="White"
+              BorderThickness="0" Cursor="Hand"/>
+      <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+        <TextBlock Text="Позиций: " FontWeight="Bold"/><TextBlock Text="{Binding Report.TotalPositions}" Margin="0,0,24,0"/>
+        <TextBlock Text="Всего единиц: " FontWeight="Bold"/><TextBlock Text="{Binding Report.TotalQuantity}" Margin="0,0,24,0"/>
+        <TextBlock Text="Низкий остаток: " FontWeight="Bold" Foreground="#C00"/>
+        <TextBlock Text="{Binding Report.LowStockCount}" Foreground="#C00"/>
+      </StackPanel>
+    </StackPanel>
+    <DataGrid ItemsSource="{Binding Report.Items}" AutoGenerateColumns="False" IsReadOnly="True"
+              HeadersVisibility="Column" AlternatingRowBackground="#F0F4FF">
+      <DataGrid.Columns>
+        <DataGridTextColumn Header="Артикул" Binding="{Binding Product.Sku}" Width="120"/>
+        <DataGridTextColumn Header="Товар" Binding="{Binding Product.Name}" Width="*"/>
+        <DataGridTextColumn Header="Количество" Binding="{Binding Quantity}" Width="100"/>
+        <DataGridTextColumn Header="Мин. остаток" Binding="{Binding MinQuantity}" Width="110"/>
+        <DataGridCheckBoxColumn Header="Низкий" Binding="{Binding IsLow, Mode=OneWay}" Width="80"/>
+      </DataGrid.Columns>
+    </DataGrid>
+  </DockPanel>
+</UserControl>
